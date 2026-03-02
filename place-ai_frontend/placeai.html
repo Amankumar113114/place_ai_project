@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlaceAI — Placement Preparation Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- QUIZ MODAL -->
+<div class="modal-overlay" id="quizModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div class="modal-title" id="quizTitle">Mock Test</div>
+      <div class="modal-meta">
+        <span id="qCount" style="font-size:0.72rem;color:var(--muted)">Q 1/5</span>
+        <span class="m-timer" id="quizTimer">02:00</span>
+        <button class="m-close" id="quizClose">✕</button>
+      </div>
+    </div>
+    <div class="m-progress"><div class="m-progress-fill" id="quizProg" style="width:20%"></div></div>
+    <div class="modal-body" id="quizBody"></div>
+    <div class="modal-nav">
+      <button class="mnav-btn mnav-skip" id="quizSkip">Skip</button>
+      <button class="mnav-btn mnav-next" id="quizNext">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE PANEL (Companies) -->
+<div class="panel-overlay" id="panelOverlay"></div>
+<div class="slide-panel" id="slidePanel">
+  <div class="sp-head">
+    <div class="sp-title" id="spTitle">Company Profile</div>
+    <button class="sp-close" id="spClose">✕</button>
+  </div>
+  <div class="sp-body" id="spBody"></div>
+</div>
+
+<!-- ============================================================
+     TOP NAV
+============================================================ -->
+<nav class="topnav" id="topnav">
+  <div class="logo"><div class="logo-dot"></div>PlaceAI</div>
+  <ul class="nav-center" id="navCenter">
+    <li><a href="#" data-page="landing" class="active">Home</a></li>
+    <li><a href="#" data-page="landing" data-scroll="features-section">Features</a></li>
+    <li><a href="#" data-page="landing" data-scroll="how-section">How It Works</a></li>
+    <li><a href="#" data-page="landing" data-scroll="testi-section">Reviews</a></li>
+  </ul>
+  <div class="nav-right" id="navRight">
+    <button class="theme-btn" id="themeToggle" title="Toggle theme">🌙</button>
+    <button class="btn-sm btn-sm-ghost" id="navLogin">Log In</button>
+    <button class="btn-sm btn-sm-fill" id="navSignup">Sign Up</button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     LANDING PAGE
+============================================================ -->
+<div id="landing" class="page active">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-pill">// AI-Powered Placement Preparation</div>
+    <h1>Crack Your<br><span class="grad">Dream Offer.</span></h1>
+    <p class="hero-sub">The sharpest placement prep stack in India. AI mock interviews, 3000+ DSA problems, company intel, and a 90-day roadmap built just for you.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" id="heroSignup">Start Free Today →</button>
+      <button class="btn-ghost" id="heroLogin">Log In</button>
+    </div>
+    <div class="hero-stats">
+      <div><span class="hstat-num" data-count="12000" data-suf="+">0</span><span class="hstat-label">Students Placed</span></div>
+      <div><span class="hstat-num" data-count="98" data-suf="%">0</span><span class="hstat-label">Success Rate</span></div>
+      <div><span class="hstat-num" data-count="500" data-suf="+">0</span><span class="hstat-label">Companies</span></div>
+      <div><span class="hstat-num" data-count="3000" data-suf="+">0</span><span class="hstat-label">DSA Problems</span></div>
+    </div>
+  </div>
+
+  <!-- Marquee -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- Features -->
+  <div class="features-section" id="features-section">
+    <div class="section-tag">Core Modules</div>
+    <div class="section-title">Everything you need.<br>Nothing you don't.</div>
+    <p class="section-sub">Every feature is AI-powered, data-driven, and purpose-built for placement success.</p>
+    <div class="features-grid" id="landingFeatsGrid"></div>
+  </div>
+
+  <!-- How it works -->
+  <div class="how-section" id="how-section">
+    <div class="section-tag">Your Pathway</div>
+    <div class="section-title">From zero to offer<br>in 90 days.</div>
+    <div class="steps-row">
+      <div class="step-card"><div class="step-num">01</div><div class="step-title">Assess & Plan</div><p class="step-desc">Take a diagnostic test. AI builds your personalized 90-day study plan instantly.</p></div>
+      <div class="step-card"><div class="step-num">02</div><div class="step-title">Daily Practice</div><p class="step-desc">Solve AI-curated DSA problems, aptitude quizzes, and coding challenges every day.</p></div>
+      <div class="step-card"><div class="step-num">03</div><div class="step-title">Mock Interviews</div><p class="step-desc">Simulate full interview rounds with our AI interviewer. Get scored on every axis.</p></div>
+      <div class="step-card"><div class="step-num">04</div><div class="step-title">Apply with Confidence</div><p class="step-desc">When your readiness score hits 85%+, you're placement-ready. Start applying!</p></div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="testi-section" id="testi-section">
+    <div class="section-tag">Student Stories</div>
+    <div class="section-title">They prepared here.<br>They placed everywhere.</div>
+    <div class="testi-grid">
+      <div class="testi-card"><p class="testi-text">PlaceAI's mock interviews were harder than the real ones. When I walked into Google, I felt like I'd already been there before.</p><div class="testi-author"><div class="testi-avatar">RK</div><div><div class="testi-name">Rohan Kumar</div><div class="testi-meta">SDE-2 @ Google · IIT Delhi '24</div></div></div></div>
+      <div class="testi-card"><p class="testi-text">The resume ATS scorer is worth the price alone. I went from 2 callbacks to 11 after making the AI-suggested changes. Insane ROI.</p><div class="testi-author"><div class="testi-avatar">PS</div><div><div class="testi-name">Priya Sharma</div><div class="testi-meta">Product @ Flipkart · NIT Surathkal '24</div></div></div></div>
+      <div class="testi-card"><p class="testi-text">Non-CS background. The structured roadmap showed me exactly what to learn and in what order. Got placed in Amazon in 3 months.</p><div class="testi-author"><div class="testi-avatar">AM</div><div><div class="testi-name">Arjun Mehta</div><div class="testi-meta">SDE-1 @ Amazon · VIT Vellore '24</div></div></div></div>
+      <div class="testi-card"><p class="testi-text">The company intel section is a gold mine. Knew exactly what questions to expect for Infosys. Not a single surprise in the actual interview.</p><div class="testi-author"><div class="testi-avatar">ND</div><div><div class="testi-name">Nisha Desai</div><div class="testi-meta">Systems Analyst @ Infosys · BITS '24</div></div></div></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <h2>Your dream company is waiting.<br>Are you ready?</h2>
+    <p>Join 12,000+ students already using PlaceAI. Free tier — no credit card needed.</p>
+    <div class="cta-btns">
+      <button class="btn-primary" id="ctaSignup">Create Free Account →</button>
+      <button class="btn-ghost" id="ctaLogin">Log In</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="logo" style="font-size:1.1rem"><div class="logo-dot"></div>PlaceAI</div>
+    <div>© 2025 PlaceAI · Built for India's placement season 🇮🇳</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     LOGIN PAGE
+============================================================ -->
+<div id="loginPage" class="page">
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="auth-left-inner">
+        <div class="auth-heading">Welcome back.</div>
+        <p class="auth-sub">Log in to continue your placement journey. Your streak is waiting.</p>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="loginEmail" placeholder="you@college.ac.in">
+          <div class="form-error" id="loginEmailErr">Please enter a valid email.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="loginPass" placeholder="••••••••">
+          <div class="form-error" id="loginPassErr">Password must be at least 6 characters.</div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:1rem;">
+          <span style="font-size:0.74rem;color:var(--accent);cursor:pointer">Forgot password?</span>
+        </div>
+        <button class="form-submit" id="loginSubmit">Log In →</button>
+        <div class="divider"><span>or continue with</span></div>
+        <div class="social-btns">
+          <button class="social-btn" onclick="socialLogin('Google')">🔵 Google</button>
+          <button class="social-btn" onclick="socialLogin('GitHub')">⚫ GitHub</button>
+        </div>
+        <div class="form-switch">Don't have an account? <span id="loginToSignup">Sign up free</span></div>
+        <div class="form-switch" style="margin-top:0.5rem"><span id="loginToLanding">← Back to home</span></div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-right-title">Resume your<br><span>90-day journey.</span></div>
+      <div class="auth-features">
+        <div class="auth-feature"><div class="af-icon">📈</div><div><div class="af-title">Pick up where you left off</div><div class="af-desc">Your progress, streak, and study plan are all saved. Resume instantly.</div></div></div>
+        <div class="auth-feature"><div class="af-icon">🎯</div><div><div class="af-title">Daily challenges await</div><div class="af-desc">Fresh AI-curated problems and a mock interview scheduled just for today.</div></div></div>
+        <div class="auth-feature"><div class="af-icon">🔔</div><div><div class="af-title">New company profiles</div><div class="af-desc">15 companies updated their interview patterns this week. Check your targets.</div></div></div>
+      </div>
+      <div class="auth-stat-row">
+        <div class="auth-stat"><div class="num">87%</div><div class="lbl">Your readiness</div></div>
+        <div class="auth-stat"><div class="num">14</div><div class="lbl">Day streak</div></div>
+        <div class="auth-stat"><div class="num">247</div><div class="lbl">Problems solved</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+ <!-- ============================================================
+     SIGNUP PAGE
+============================================================ -->
+<div id="signupPage" class="page">
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="auth-left-inner">
+        <div class="auth-heading">Join PlaceAI.</div>
+        <p class="auth-sub">Create your free account. No credit card required. Start placing in 90 days.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" id="signupFirst" placeholder="Rahul">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" id="signupLast" placeholder="Sharma">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">College Email</label>
+          <input type="email" class="form-input" id="signupEmail" placeholder="rahul@iitb.ac.in">
+          <div class="form-error" id="signupEmailErr">Please enter a valid email.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="signupPass" placeholder="Create a strong password" oninput="checkStrength(this.value)">
+          <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+          <div style="font-size:0.65rem;color:var(--muted);margin-top:0.3rem" id="strengthLabel"></div>
+          <div class="form-error" id="signupPassErr">Password must be at least 8 characters.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Target Role</label>
+          <select class="form-input" id="signupRole" style="appearance:none;cursor:pointer;">
+            <option value="">Select your target role...</option>
+            <option>Software Development Engineer</option>
+            <option>Data Analyst / Data Scientist</option>
+            <option>Product Manager</option>
+            <option>System / Network Engineer</option>
+            <option>Business Analyst</option>
+          </select>
+        </div>
+        <button class="form-submit" id="signupSubmit">Create Account →</button>
+        <div class="form-switch">Already have an account? <span id="signupToLogin">Log in</span></div>
+        <div class="form-switch" style="margin-top:0.5rem"><span id="signupToLanding">← Back to home</span></div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-right-title">Your dream offer<br><span>starts here.</span></div>
+      <div class="auth-features">
+        <div class="auth-feature"><div class="af-icon">🧠</div><div><div class="af-title">AI-Personalized Study Plan</div><div class="af-desc">Answer 5 questions and get a 90-day roadmap tailored to your target companies and skill level.</div></div></div>
+        <div class="auth-feature"><div class="af-icon">⚡</div><div><div class="af-title">3000+ DSA Problems</div><div class="af-desc">Company-tagged, difficulty-sorted, with AI hints and optimal solution comparison.</div></div></div>
+        <div class="auth-feature"><div class="af-icon">🎤</div><div><div class="af-title">AI Mock Interviews</div><div class="af-desc">Voice-based AI interviewer simulates real FAANG interviews and scores you live.</div></div></div>
+      </div>
+      <div class="auth-stat-row">
+        <div class="auth-stat"><div class="num">Free</div><div class="lbl">To start</div></div>
+        <div class="auth-stat"><div class="num">90</div><div class="lbl">Day roadmap</div></div>
+        <div class="auth-stat"><div class="num">12K+</div><div class="lbl">Students placed</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DASHBOARD
+============================================================ -->
+<div id="dashboard" class="page">
+  <div class="dash-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Main</div>
+        <div class="sidebar-nav">
+          <div class="sidebar-item active" data-panel="dashHome">
+            <span class="sidebar-icon">🏠</span> Dashboard
+          </div>
+          <div class="sidebar-item" data-panel="dashFeatures">
+            <span class="sidebar-icon">⚡</span> Features
+          </div>
+          <div class="sidebar-item" data-panel="dashRoadmap">
+            <span class="sidebar-icon">🗺️</span> Roadmap
+          </div>
+          <div class="sidebar-item" data-panel="dashMockTest">
+            <span class="sidebar-icon">🎯</span> Mock Tests
+            <span class="sidebar-badge">3</span>
+          </div>
+          <div class="sidebar-item" data-panel="dashCompanies">
+            <span class="sidebar-icon">🔍</span> Companies
+          </div>
+          <div class="sidebar-item" data-panel="dashPricing">
+            <span class="sidebar-icon">💎</span> Pricing
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Practice</div>
+        <div class="sidebar-nav">
+          <div class="sidebar-item" data-panel="dashDSA">
+            <span class="sidebar-icon">💻</span> DSA Arena
+          </div>
+          <div class="sidebar-item" data-panel="dashAptitude">
+            <span class="sidebar-icon">📊</span> Aptitude
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-section" style="margin-top:auto">
+        <div class="sidebar-nav">
+          <div class="sidebar-item" id="logoutBtn">
+            <span class="sidebar-icon">🚪</span> Log Out
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebarAvatar">RS</div>
+        <div>
+          <div class="sidebar-uname" id="sidebarName">Rahul Sharma</div>
+          <div class="sidebar-uemail" id="sidebarEmail">Pro Plan</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="dash-main">
+
+      <!-- HOME PANEL -->
+      <div class="dash-panel active" id="dashHome">
+        <div class="dash-header">
+          <div>
+            <div class="dash-title" id="welcomeMsg">Good morning, Rahul! 👋</div>
+            <div class="dash-subtitle">Day 23 of your 90-day journey. Keep the streak alive!</div>
+          </div>
+          <button class="btn-primary" style="padding:0.6rem 1.4rem;font-size:0.78rem" onclick="openPanel('dashMockTest')">Take Mock Test →</button>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card"><div class="sc-icon">💻</div><div class="sc-val">247</div><div class="sc-label">Problems Solved</div><div class="sc-change">↑ 12 this week</div></div>
+          <div class="stat-card"><div class="sc-icon">🎯</div><div class="sc-val">14</div><div class="sc-label">Mock Tests Done</div><div class="sc-change">↑ 3 this week</div></div>
+          <div class="stat-card"><div class="sc-icon">🔥</div><div class="sc-val">14</div><div class="sc-label">Day Streak</div><div class="sc-change">Best: 18 days</div></div>
+          <div class="stat-card"><div class="sc-icon">⭐</div><div class="sc-val">78%</div><div class="sc-label">Avg Score</div><div class="sc-change">↑ 5% vs last week</div></div>
+        </div>
+        <div class="readiness-card">
+          <div class="readiness-row">
+            <div><div class="readiness-pct" id="readinessPct">0%</div><div class="readiness-label">Placement Readiness</div></div>
+            <div style="text-align:right"><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--accent4)">Target: 85%</div><div style="font-size:0.72rem;color:var(--muted)">~18 days to go</div></div>
+          </div>
+          <div class="readiness-bar-track"><div class="readiness-bar-fill" id="readinessBar" style="width:0%"></div></div>
+          <div class="readiness-note">You're performing above average for your target companies. Focus on System Design to unlock the final 15%.</div>
+        </div>
+        <div class="dash-grid-2">
+          <div class="panel-card">
+            <div class="panel-card-title">Recent Activity <span onclick="openPanel('dashDSA')">View all →</span></div>
+            <div class="activity-list" id="activityList"></div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-card-title">Topic Progress <span>Update →</span></div>
+            <div class="topic-list" id="topicList"></div>
+          </div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-card-title">Activity Streak (Last 35 days) <span>🔥 14</span></div>
+          <div class="streak-grid" id="streakGrid"></div>
+        </div>
+      </div>
+
+      <!-- FEATURES PANEL -->
+      <div class="dash-panel" id="dashFeatures">
+        <div class="dash-header">
+          <div><div class="dash-title">Platform Features</div><div class="dash-subtitle">Everything built to get you placed. Click to explore.</div></div>
+        </div>
+        <div class="filter-tabs" id="featFilterTabs">
+          <button class="ftab active" data-f="all">All</button>
+          <button class="ftab" data-f="ai">AI-Powered</button>
+          <button class="ftab" data-f="practice">Practice</button>
+          <button class="ftab" data-f="analytics">Analytics</button>
+          <button class="ftab" data-f="career">Career</button>
+        </div>
+        <div class="features-dash-grid" id="featuresGrid"></div>
+      </div>
+
+      <!-- ROADMAP PANEL -->
+      <div class="dash-panel" id="dashRoadmap">
+        <div class="dash-header">
+          <div><div class="dash-title">90-Day Roadmap</div><div class="dash-subtitle">Your phase-by-phase path to placement. Track every milestone.</div></div>
+        </div>
+        <div class="phase-tabs" id="phaseTabs">
+          <button class="ptab active" data-phase="1">Phase 1: Foundation (Wk 1-4)</button>
+          <button class="ptab" data-phase="2">Phase 2: Core Skills (Wk 5-8)</button>
+          <button class="ptab" data-phase="3">Phase 3: Interview Ready (Wk 9-12)</button>
+        </div>
+        <div id="phaseContents"></div>
+      </div>
+
+      <!-- MOCK TEST PANEL -->
+      <div class="dash-panel" id="dashMockTest">
+        <div class="dash-header">
+          <div><div class="dash-title">Mock Tests</div><div class="dash-subtitle">Simulate real interviews. Every session is scored and analyzed.</div></div>
+        </div>
+        <div class="filter-tabs" id="testFilterTabs">
+          <button class="ftab active" data-cat="all">All Tests</button>
+          <button class="ftab" data-cat="aptitude">Aptitude</button>
+          <button class="ftab" data-cat="coding">Coding</button>
+          <button class="ftab" data-cat="interview">Interview</button>
+          <button class="ftab" data-cat="company">Company</button>
+        </div>
+        <div class="test-grid" id="testGrid"></div>
+      </div>
+
+      <!-- COMPANIES PANEL -->
+      <div class="dash-panel" id="dashCompanies">
+        <div class="dash-header">
+          <div><div class="dash-title">Company Intel</div><div class="dash-subtitle">500+ companies. Click any card to see interview patterns.</div></div>
+        </div>
+        <div class="co-search-row">
+          <input type="text" class="co-search" id="coSearch" placeholder="Search company, role, domain...">
+          <div class="tier-btns" id="tierBtns">
+            <button class="tier-btn active" data-tier="all">All</button>
+            <button class="tier-btn" data-tier="FAANG">FAANG+</button>
+            <button class="tier-btn" data-tier="Product">Product</button>
+            <button class="tier-btn" data-tier="Service">Services</button>
+            <button class="tier-btn" data-tier="Startup">Startups</button>
+          </div>
+        </div>
+        <div class="co-grid" id="coGrid"></div>
+      </div>
+
+      <!-- PRICING PANEL -->
+      <div class="dash-panel" id="dashPricing">
+        <div class="dash-header">
+          <div><div class="dash-title">Plans & Pricing</div><div class="dash-subtitle">Simple, transparent pricing. Upgrade or cancel anytime.</div></div>
+        </div>
+        <div class="billing-row">
+          <span class="bill-lbl active" id="billMonthly">Monthly</span>
+          <div class="bill-toggle" id="billToggle"><div class="bill-knob"></div></div>
+          <span class="bill-lbl" id="billAnnual">Annual</span>
+          <span class="save-pill">Save 40%</span>
+        </div>
+        <div class="price-row" id="priceRow"></div>
+        <div class="faq-section">
+          <div class="faq-title">Frequently Asked</div>
+          <div id="faqBox"></div>
+        </div>
+      </div>
+
+      <!-- DSA PANEL -->
+      <div class="dash-panel" id="dashDSA">
+        <div class="dash-header">
+          <div><div class="dash-title">DSA Practice Arena</div><div class="dash-subtitle">3000+ problems. Company-tagged, AI-hinted, streak-tracked.</div></div>
+          <button class="btn-primary" style="padding:0.6rem 1.4rem;font-size:0.78rem" onclick="showToast('🎲 Loading random problem...')">Random Problem</button>
+        </div>
+        <div class="filter-tabs">
+          <button class="ftab active">All</button>
+          <button class="ftab">Arrays</button>
+          <button class="ftab">Trees</button>
+          <button class="ftab">Graphs</button>
+          <button class="ftab">DP</button>
+          <button class="ftab">Strings</button>
+          <button class="ftab">Easy</button>
+          <button class="ftab">Medium</button>
+          <button class="ftab">Hard</button>
+        </div>
+        <div class="problem-list" id="problemList"></div>
+      </div>
+
+      <!-- APTITUDE PANEL -->
+      <div class="dash-panel" id="dashAptitude">
+        <div class="dash-header">
+          <div><div class="dash-title">Aptitude Engine</div><div class="dash-subtitle">Quantitative, logical, verbal — adaptive to your level.</div></div>
+          <button class="btn-primary" style="padding:0.6rem 1.4rem;font-size:0.78rem" onclick="startQuiz({title:'Quick Aptitude Drill',cat:'aptitude'})">Start Drill →</button>
+        </div>
+        <div class="dash-grid-3">
+          <div class="stat-card"><div class="sc-icon">📐</div><div class="sc-val" style="font-size:1.4rem">72%</div><div class="sc-label">Quantitative</div><div class="sc-change">Above average</div></div>
+          <div class="stat-card"><div class="sc-icon">🧩</div><div class="sc-val" style="font-size:1.4rem">68%</div><div class="sc-label">Logical Reasoning</div><div class="sc-change">Needs work</div></div>
+          <div class="stat-card"><div class="sc-icon">📖</div><div class="sc-val" style="font-size:1.4rem">81%</div><div class="sc-label">Verbal Ability</div><div class="sc-change">Strong</div></div>
+        </div>
+        <div class="dash-grid-2">
+          <div class="panel-card">
+            <div class="panel-card-title">Weak Areas to Focus</div>
+            <div class="topic-list">
+              <div class="topic-item"><div class="topic-header"><span>Time & Work</span><span style="color:var(--accent2)">48%</span></div><div class="topic-bar"><div class="topic-fill" style="width:48%;background:var(--accent2)"></div></div></div>
+              <div class="topic-item"><div class="topic-header"><span>Syllogisms</span><span style="color:var(--accent2)">52%</span></div><div class="topic-bar"><div class="topic-fill" style="width:52%;background:var(--accent2)"></div></div></div>
+              <div class="topic-item"><div class="topic-header"><span>Data Interpretation</span><span style="color:var(--accent)">65%</span></div><div class="topic-bar"><div class="topic-fill" style="width:65%;background:var(--accent)"></div></div></div>
+              <div class="topic-item"><div class="topic-header"><span>Reading Comprehension</span><span style="color:var(--accent4)">79%</span></div><div class="topic-bar"><div class="topic-fill" style="width:79%;background:var(--accent4)"></div></div></div>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-card-title">Available Packs</div>
+            <div style="display:flex;flex-direction:column;gap:0.75rem">
+              <div class="activity-item" style="cursor:pointer" onclick="startQuiz({title:'TCS NQT Aptitude Pack',cat:'aptitude'})"><div class="act-icon">📦</div><div class="act-desc">TCS NQT Full Aptitude Pack<div style="font-size:0.67rem;color:var(--muted)">55 questions · 90 min</div></div><span style="color:var(--accent);font-size:0.72rem">Start →</span></div>
+              <div class="activity-item" style="cursor:pointer" onclick="startQuiz({title:'Infosys Aptitude Pack',cat:'aptitude'})"><div class="act-icon">📦</div><div class="act-desc">Infosys InfyTQ Pack<div style="font-size:0.67rem;color:var(--muted)">40 questions · 60 min</div></div><span style="color:var(--accent);font-size:0.72rem">Start →</span></div>
+              <div class="activity-item" style="cursor:pointer" onclick="startQuiz({title:'Wipro NLTH Pack',cat:'aptitude'})"><div class="act-icon">📦</div><div class="act-desc">Wipro NLTH Prep Pack<div style="font-size:0.67rem;color:var(--muted)">35 questions · 45 min</div></div><span style="color:var(--accent);font-size:0.72rem">Start →</span></div>
+              <div class="activity-item" style="cursor:pointer" onclick="startQuiz({title:'Quick Quant Drill',cat:'aptitude'})"><div class="act-icon">⚡</div><div class="act-desc">Quick Quant Drill<div style="font-size:0.67rem;color:var(--muted)">10 questions · 15 min</div></div><span style="color:var(--accent);font-size:0.72rem">Start →</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
